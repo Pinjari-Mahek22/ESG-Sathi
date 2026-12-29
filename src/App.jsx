@@ -31,14 +31,14 @@ function App(){
   const [mobile,setMobile]=useState(false);
   const [docs,setDocs]=useState(()=>{try{return JSON.parse(localStorage.getItem('esg-docs'))||initialDocs}catch{return initialDocs}});
   const [questions,setQuestions]=useState(initialQuestions);
-  const [company,setCompany]=useState({name:'Aarav Auto Components Pvt. Ltd.',industry:'Automotive components',location:'Nashik, Maharashtra',email:'esg@aaravauto.example'});
+  const [company,setCompany]=useState({name:'Ash Auto Components Pvt. Ltd.',industry:'Automotive components',location:'Nashik, Maharashtra',email:'esg@ashuto.example'});
   const [search,setSearch]=useState('');
   const [toast,setToast]=useState('');
   const [electricity,setElectricity]=useState('12450');
   const [fuel,setFuel]=useState('1250');
   const [factor,setFactor]=useState('0.716');
   const [activeDoc,setActiveDoc]=useState(null);
-  const [extracted,setExtracted]=useState({period:'November 2026',units:'12,450',amount:'₹1,08,420',consumer:'Aarav Auto Components'});
+  const [extracted,setExtracted]=useState({period:'November 2026',units:'12,450',amount:'₹1,08,420',consumer:'Ash Auto Components'});
   const fileRef=useRef(null);
   const [uploadType,setUploadType]=useState('Electricity bill');
   const [showUpload,setShowUpload]=useState(false);
@@ -66,13 +66,13 @@ function App(){
     const report=`ESG SATHI — SUPPLIER ESG SUMMARY\nCompany: ${company.name}\nReporting period: November 2026\n\nENVIRONMENTAL ACTIVITY\nElectricity: ${money(Number(electricity))} kWh\nDiesel: ${money(Number(fuel))} L\nEstimated emissions: ${emissions.toFixed(2)} kg CO2e\n\nDOCUMENTS\n${docs.map(d=>`${d.name} | ${d.type} | ${d.status}`).join('\n')}\n\nQUESTIONNAIRE\n${questions.map(q=>`${q.category}: ${q.question}\nAnswer: ${q.answer||'Not provided'} | Status: ${q.status}`).join('\n\n')}\n\nNote: This is a prototype summary. Emissions use illustrative factors and are not independently assured.`;
     const blob=new Blob([report],{type:'text/plain'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ESG-Sathi-Supplier-Summary.txt';a.click();URL.revokeObjectURL(url);notify('Your report has been downloaded.');
   };
-  const title=page==='Dashboard'?'Good morning, team':page;
+  const title=page==='Dashboard'?'Namaste, team':page;
   const subtitle=page==='Dashboard'?'Here is your supplier sustainability snapshot.':page==='Documents'?'Keep your evidence organized and ready for buyer requests.':page==='AI extraction'?'Turn uploaded documents into structured ESG information.':page==='Carbon calculator'?'Estimate emissions from your company activity data.':'Manage your company’s ESG information in one place.';
   const filteredDocs=docs.filter(d=>(filter==='All'||d.status===filter)&&d.name.toLowerCase().includes(search.toLowerCase()));
   return <div className="app-shell">
     <aside className={`sidebar ${mobile?'open':''}`}>
       <div className="brand"><div className="brand-mark"><Leaf size={21}/></div><div><b>esg sathi</b><small>SUPPLIER WORKSPACE</small></div><button className="mobile-close" onClick={()=>setMobile(false)}><X/></button></div>
-      <div className="workspace-switch"><div className="company-avatar">AA</div><div className="workspace-name"><b>Aarav Auto Components</b><span>Supplier account</span></div><ChevronDown size={15}/></div>
+      <div className="workspace-switch"><div className="company-avatar">AA</div><div className="workspace-name"><b>Ash Auto Components</b><span>Supplier account</span></div><ChevronDown size={15}/></div>
       <nav>{nav.map(([group,label,Icon],i)=><React.Fragment key={label}>{(i===0||nav[i-1][0]!==group)&&<div className="nav-label">{group}</div>}<button className={`nav-item ${page===label?'active':''}`} onClick={()=>{setPage(label);setMobile(false)}}><Icon size={18}/><span>{label}</span>{label==='Documents'&&<em>{docs.length}</em>}</button></React.Fragment>)}</nav>
       <div className="sidebar-bottom"><div className="help-card"><div className="help-icon"><CircleHelp size={17}/></div><b>Need a hand?</b><p>Explore the quick guide to get started with ESG Sathi.</p><button onClick={()=>notify('Quick guide: upload evidence, verify extracted data, then create a buyer response.')}>Open quick guide <ArrowUpRight size={14}/></button></div><div className="user-row"><div className="user-avatar">MP</div><div><b>Mahek Pinjari</b><span>Workspace admin</span></div><MoreHorizontal size={18}/></div></div>
     </aside>
@@ -121,3 +121,4 @@ function Questionnaires({buyer,setBuyer,questions,setQuestions,editing,setEditin
 function Profile({company,setCompany,saved,onSave}){return <div className="panel form-panel"><div className="panel-head"><div><h3>Company information</h3><p>Maintain the supplier details used in your ESG reports.</p></div>{saved&&<Status value="Verified"/>}</div><div className="form-grid">{[['Company name','name'],['Industry','industry'],['Location','location'],['Contact email','email']].map(([label,key])=><div><label className="field-label">{label}</label><input className="input-field" value={company[key]} onChange={e=>setCompany({...company,[key]:e.target.value})}/></div>)}</div><button className="btn primary" onClick={onSave}>Save company profile <Check size={16}/></button></div>}
 function Reports({onDownload,docs,emissions}){return <div className="two-col"><div className="panel report-card"><div className="report-preview"><FileBarChart size={42}/><span>ESG SATHI</span><b>Supplier ESG<br/>Summary</b><small>REPORT PREVIEW · NOV 2026</small></div><h3>Supplier ESG summary</h3><p>Download a prototype summary containing current activity data, document statuses and questionnaire answers.</p><button className="btn primary" onClick={onDownload}><Download size={16}/> Download summary</button></div><div className="panel"><h3>Report contents</h3><p className="muted">The generated report includes:</p><div className="report-list">{['Company profile and reporting period',`${docs.length} document records and their status`,`Estimated emissions: ${(emissions/1000).toFixed(2)} t CO₂e`,'Buyer questionnaire mapping','Prototype methodology and data caveats'].map(x=><div><CheckCircle2 size={17}/>{x}</div>)}</div><div className="warning-note"><AlertTriangle size={16}/><span>Prototype output is not a certified ESG disclosure or assurance statement.</span></div></div></div>}
 function SettingsPage({notify}){return <div className="panel"><div className="panel-head"><div><h3>Workspace settings</h3><p>Manage your prototype workspace preferences.</p></div></div>{[['Notifications','Receive reminders for missing ESG information.'],['Team access','Manage who can view and edit supplier records.'],['Data sharing','Control which buyer can access approved responses.'],['Security','Review account and data protection settings.']].map(([a,b])=><div className="setting-row"><div><b>{a}</b><p>{b}</p></div><button className="btn secondary small" onClick={()=>notify(`${a}: available in the full product version.`)}>Configure</button></div>)}</div>}
+export default App;
